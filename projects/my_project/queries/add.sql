@@ -7,3 +7,12 @@
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
 
+--Create a grooming appointment
+INSERT INTO APPOINTMENT
+    (appointment_date, pet_id, groomer_id, service_id)
+VALUES
+    (:appointment_date, :pet_id, :groomer_id, :service_id);
+
+
+
+--

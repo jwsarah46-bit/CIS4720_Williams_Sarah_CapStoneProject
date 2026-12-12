@@ -22,3 +22,71 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
+--CREATE TABLES: Customr, pet, groomer, services, appointment
+
+--Create Customer Table
+CREATE TABLE CUSTOMER (
+    customer_id INTEGER PRIMARY KEY,
+    customer_name TEXT NOT NULL,
+    phone TEXT,
+    email TEXT
+);
+
+--Create Pet Table
+CREATE TABLE PET (
+    pet_id INTEGER PRIMARY KEY,
+    pet_name TEXT NOT NULL,
+    Breed TEXT,
+    customer_id INTEGER NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES CUSTOMER(customer_id)
+);
+
+--Create Groomer Table
+CREATE TABLE GROOMER (
+    groomer_id INTEGER PRIMARY KEY,
+    groomer_name TEXT NOT NULL
+);
+
+--Create Services Table
+CREATE TABLE SERVICE (
+    service_id INTEGER PRIMARY KEY,
+    service_name TEXT NOT NULL,
+    price REAL NOT NULL
+);
+
+--Create Appointment Table
+CREATE TABLE APPOINTMENT (
+    appointment_id INTEGER PRIMARY KEY,
+    appointment_date TEXT NOT NULL,
+    pet_id INTEGER NOT NULL,
+    groomer_id INTEGER NOT NULL,
+    service_id INTEGER NOT NULL,
+    FOREIGN KEY (pet_id) REFERENCES PET(pet_id),
+    FOREIGN KEY (groomer_id) REFERENCES GROOMER(groomer_id),
+    FOREIGN KEY (service_id) REFERENCES SERVICE(service_id)
+);
+
+--Create a view to see appointment information for customers
+CREATE VIEW appointment_details AS
+SELECT APPOINTMENT.appointment_id,
+    APPOINTMENT.appointment_date,
+    CUSTOMER.customer_name,
+    PET.pet_name,
+    GROOMER.groomer_name,
+    SERVICE.service_name,
+    SERVICE.price
+FROM APPOINTMENT
+JOIN PET ON APPOINTMENT.pet_id = PET.pet_id
+JOIN CUSTOMER ON PET.customer_id = CUSTOMER.customer_id 
+JOIN GROOMER ON APPOINTMENT.groomer_id = GROOMER.groomer_id
+JOIN SERVICE ON APPOINTMENT.service_id = SERVICE.service_id;
+
+--Create parameter to ensure negative prices are not allowed for services
+CREATE TRIGGER check_price
+BEFORE INSERT ON SERVICE
+FOR EACH ROW
+WHEN NEW.price < 0
+BEGIN
+    SELECT RAISE(ABORT, 'Price Cant Be Negative');
+END;
+

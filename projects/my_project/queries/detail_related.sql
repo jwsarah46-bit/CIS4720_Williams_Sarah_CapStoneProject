@@ -6,3 +6,11 @@
    The library version: projects/library_example/queries/detail_related.sql
    Write your SQL below this comment. */
 
+--View all customer contact information
+SELECT CUSTOMER.customer_name AS "Customer",
+    CUSTOMER.phone AS "Phone",
+    CUSTOMER.email AS "Email"
+FROM APPOINTMENT
+JOIN PET ON APPOINTMENT.pet_id = PET.pet_id
+JOIN CUSTOMER ON PET.customer_id = CUSTOMER.customer_id
+WHERE APPOINTMENT.appointment_id = :id;

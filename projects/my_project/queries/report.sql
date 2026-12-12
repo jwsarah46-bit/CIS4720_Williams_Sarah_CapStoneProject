@@ -6,3 +6,10 @@
    The library version: projects/library_example/queries/report.sql
    Write your SQL below this comment. */
 
+--View the total number of appointments per groomer.
+SELECT GROOMER.groomer_name AS "Groomer",
+    COUNT(APPOINTMENT.appointment_id) AS "Appointments"
+FROM GROOMER
+LEFT JOIN APPOINTMENT ON GROOMER.groomer_id = APPOINTMENT.groomer_id
+GROUP BY GROOMER.groomer_id, GROOMER.groomer_name
+ORDER BY COUNT(APPOINTMENT.appointment_id) DESC;

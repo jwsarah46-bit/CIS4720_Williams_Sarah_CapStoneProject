@@ -10,3 +10,17 @@
    The library version: projects/library_example/queries/search.sql
    Write your SQL below this comment. */
 
+--Search for customers, pets, groomers, or services. 
+SELECT appointment_id AS id,
+    appointment_date AS "Date",
+    customer_name AS "Customer",
+    pet_name AS "Pet",
+    groomer_name AS "Groomer",
+    service_name AS "Service",
+    price AS "Price"
+FROM appointment_details
+WHERE customer_name LIKE '%' || :term || '%'
+    OR pet_name LIKE '%' || :term || '%'
+    OR groomer_name LIKE '%' || :term || '%'
+    OR service_name LIKE '%' || :term || '%'
+ORDER BY appointment_date;

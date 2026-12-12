@@ -7,3 +7,13 @@
    The library version: projects/library_example/queries/detail.sql
    Write your SQL below this comment. */
 
+-- View information about a specific grooming appointment.
+SELECT appointment_id AS id,
+    appointment_date AS "Date",
+    customer_name AS "Customer",
+    pet_name AS "Pet",
+    groomer_name AS "Groomer",
+    service_name AS "Service",
+    price AS "Price"
+FROM appointment_details
+WHERE appointment_id = :id;

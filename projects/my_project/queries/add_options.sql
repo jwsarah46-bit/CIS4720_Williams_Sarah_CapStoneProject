@@ -9,3 +9,8 @@
    The library version: projects/library_example/queries/add_author_options.sql
    Write your SQL below this comment. */
 
+--Show pets
+SELECT pet_id AS value,
+   pet_name AS label
+FROM PET
+ORDER BY pet_name;
