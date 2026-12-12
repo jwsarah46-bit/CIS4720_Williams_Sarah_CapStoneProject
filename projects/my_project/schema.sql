@@ -87,6 +87,25 @@ BEFORE INSERT ON SERVICE
 FOR EACH ROW
 WHEN NEW.price < 0
 BEGIN
+
+--do not allow for negative prices
     SELECT RAISE(ABORT, 'Price Cant Be Negative');
 END;
 
+-- Create parameter to prevent duplicate grooming appointments from being scheduled
+CREATE TRIGGER check_appointment
+BEFORE INSERT ON APPOINTMENT
+FOR EACH ROW
+WHEN EXISTS (
+    SELECT 1
+    FROM APPOINTMENT
+    WHERE appointment_date = NEW.appointment_date
+        AND pet_id = NEW.pet_id
+        AND groomer_id = NEW.groomer_id
+        AND service_id = NEW.service_id
+)
+BEGIN
+
+-- do not allow for duplicate appointments 
+    SELECT RAISE(ABORT, 'Appointment already exists');
+END;
