@@ -23,16 +23,16 @@
 
 --Create Records for Customers
 INSERT INTO CUSTOMER VALUES
-(1, 'Anna Apple', '209-000-0700', 'anna@email.com'),
-(2, 'Becky Banana', '209-000-0701', 'becky@email.com'),
-(3, 'Cathy Carrot', '209-000-0702', 'cathy@email.com'),
-(4, 'Dean Dragonfruit', '209-000-0703', 'dean@email.com'),
-(5, 'Erik Eggplant', '209-000-0704', 'erik@email.com'),
-(6, 'Frank Fig', '209-000-0705', 'frank@email.com'),
-(7, 'George Grape', '209-000-0706', 'george@email.com'),
-(8, 'Henry Honeydew', '209-000-0707', 'henry@email.com'),
-(9, 'Isabelle Iceberg', '209-000-0708', 'isabelle@email.com'),
-(10, 'Jack Jackfruit', '209-000-0709', 'jack@email.com');
+(1, 'Anna Apple', '209-000-0700', 'anna@example.com'),
+(2, 'Becky Banana', '209-000-0701', 'becky@example.com'),
+(3, 'Cathy Carrot', '209-000-0702', 'cathy@example.com'),
+(4, 'Dean Dragonfruit', '209-000-0703', 'dean@example.com'),
+(5, 'Erik Eggplant', '209-000-0704', 'erik@example.com'),
+(6, 'Frank Fig', '209-000-0705', 'frank@example.com'),
+(7, 'George Grape', '209-000-0706', 'george@example.com'),
+(8, 'Henry Honeydew', '209-000-0707', 'henry@example.com'),
+(9, 'Isabelle Iceberg', '209-000-0708', 'isabelle@example.com'),
+(10, 'Jack Jackfruit', '209-000-0709', 'jack@example.com');
 
 --Create Records for Pets
 INSERT INTO PET VALUES
