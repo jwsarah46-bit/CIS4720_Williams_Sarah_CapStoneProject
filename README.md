@@ -1,4 +1,4 @@
-# My Capstone Project
+# SJ's Pet Grooming
 
 > **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
 
