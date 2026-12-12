@@ -2,20 +2,22 @@
 
 > **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
 
-**Live site:** https://your-app-name.onrender.com
-**Built by:** Your Name, CIS 4720
+**Live site:** https://sj-pet-grooming.onrender.com/
+**Built by:** Sarah Williams, CIS 4720
 
-One or two sentences about what your site keeps track of and who would use it.
+The intended design for this website is to track customers, pets, groomers, appointments and services for SJ Pet Grooming.
 
 **Database design**
 
 ![ER diagram](erd.png)
 
 | Table | What one row is |
-|---|---|
-| table_one | ... |
-| table_two | ... |
-| table_three | ... |
+
+| CUSTOMER | Customer and their contact information |
+| PET | Pet that belongs to the selected customer |
+| GROOMER | Employee |
+| SERVICE | Grooming service and price |
+| APPOINTMENT | Scheduled grooming appointment |
 
 ---
 
